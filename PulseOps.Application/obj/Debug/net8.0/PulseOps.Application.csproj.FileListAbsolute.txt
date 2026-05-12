@@ -1,0 +1,15 @@
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\bin\Debug\net8.0\PulseOps.Application.deps.json
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\bin\Debug\net8.0\PulseOps.Application.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\bin\Debug\net8.0\PulseOps.Application.pdb
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\bin\Debug\net8.0\PulseOps.Domain.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\bin\Debug\net8.0\PulseOps.Domain.pdb
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\PulseOps.Application.csproj.AssemblyReference.cache
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\PulseOps.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\PulseOps.Application.AssemblyInfoInputs.cache
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\PulseOps.Application.AssemblyInfo.cs
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\PulseOps.Application.csproj.CoreCompileInputs.cache
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\PulseOps.EA057CB4.Up2Date
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\PulseOps.Application.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\refint\PulseOps.Application.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\PulseOps.Application.pdb
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Application\obj\Debug\net8.0\ref\PulseOps.Application.dll

@@ -1,0 +1,17 @@
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\PulseOps.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\PulseOps.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\PulseOps.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\PulseOps.Infrastructure.AssemblyInfo.cs
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\PulseOps.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\bin\Debug\net8.0\PulseOps.Infrastructure.deps.json
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\bin\Debug\net8.0\PulseOps.Infrastructure.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\bin\Debug\net8.0\PulseOps.Infrastructure.pdb
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\bin\Debug\net8.0\PulseOps.Application.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\bin\Debug\net8.0\PulseOps.Domain.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\bin\Debug\net8.0\PulseOps.Application.pdb
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\bin\Debug\net8.0\PulseOps.Domain.pdb
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\PulseOps.A7E9ABA2.Up2Date
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\PulseOps.Infrastructure.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\refint\PulseOps.Infrastructure.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\PulseOps.Infrastructure.pdb
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Infrastructure\obj\Debug\net8.0\ref\PulseOps.Infrastructure.dll

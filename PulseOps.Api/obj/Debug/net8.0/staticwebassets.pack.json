@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\CALIFORNIAT08U05\\Documents\\Dev\\pulse-ops-ai-hackathon\\PulseOps.Api\\wwwroot\\dashboard.html",
+      "PackagePath": "staticwebassets\\dashboard.html"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.PulseOps.Api.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.PulseOps.Api.props",
+      "PackagePath": "build\\PulseOps.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.PulseOps.Api.props",
+      "PackagePath": "buildMultiTargeting\\PulseOps.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.PulseOps.Api.props",
+      "PackagePath": "buildTransitive\\PulseOps.Api.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

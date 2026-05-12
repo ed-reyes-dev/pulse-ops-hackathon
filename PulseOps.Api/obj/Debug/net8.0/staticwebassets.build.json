@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "0NcJIzB+yg8zwJvRDJwSHWpLZhY1/a4YueXUNYy8Kno=",
+  "Source": "PulseOps.Api",
+  "BasePath": "_content/PulseOps.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "PulseOps.Api\\wwwroot",
+      "Source": "PulseOps.Api",
+      "ContentRoot": "C:\\Users\\CALIFORNIAT08U05\\Documents\\Dev\\pulse-ops-ai-hackathon\\PulseOps.Api\\wwwroot\\",
+      "BasePath": "_content/PulseOps.Api",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\CALIFORNIAT08U05\\Documents\\Dev\\pulse-ops-ai-hackathon\\PulseOps.Api\\wwwroot\\dashboard.html",
+      "SourceId": "PulseOps.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\CALIFORNIAT08U05\\Documents\\Dev\\pulse-ops-ai-hackathon\\PulseOps.Api\\wwwroot\\",
+      "BasePath": "_content/PulseOps.Api",
+      "RelativePath": "dashboard.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\dashboard.html"
+    }
+  ]
+}

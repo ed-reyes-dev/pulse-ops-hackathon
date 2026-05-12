@@ -1,0 +1,11 @@
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\bin\Debug\net8.0\PulseOps.Domain.deps.json
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\bin\Debug\net8.0\PulseOps.Domain.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\bin\Debug\net8.0\PulseOps.Domain.pdb
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\obj\Debug\net8.0\PulseOps.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\obj\Debug\net8.0\PulseOps.Domain.AssemblyInfoInputs.cache
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\obj\Debug\net8.0\PulseOps.Domain.AssemblyInfo.cs
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\obj\Debug\net8.0\PulseOps.Domain.csproj.CoreCompileInputs.cache
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\obj\Debug\net8.0\PulseOps.Domain.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\obj\Debug\net8.0\refint\PulseOps.Domain.dll
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\obj\Debug\net8.0\PulseOps.Domain.pdb
+C:\Users\CALIFORNIAT08U05\Documents\Dev\pulse-ops-ai-hackathon\PulseOps.Domain\obj\Debug\net8.0\ref\PulseOps.Domain.dll

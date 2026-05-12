@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseOps Dashboard</title>
+  <style>
+    :root {
+      --bg: #081122;
+      --bg-gradient: linear-gradient(135deg, #050b16 0%, #081122 38%, #0b1731 100%);
+      --panel: rgba(11, 26, 52, 0.76);
+      --panel-border: rgba(255, 255, 255, 0.08);
+      --text: #ecf3ff;
+      --muted: #9fb3d9;
+      --primary: #60a5fa;
+      --pink: #f472b6;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --orange: #fb923c;
+      --red: #f87171;
+      --yellow: #facc15;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      --row-hover: rgba(255, 255, 255, 0.04);
+    }
+
+    body.light-theme {
+      --bg: #eef4ff;
+      --bg-gradient: linear-gradient(135deg, #f8fbff 0%, #eef4ff 55%, #fdf2f8 100%);
+      --panel: rgba(255, 255, 255, 0.86);
+      --panel-border: rgba(15, 23, 42, 0.08);
+      --text: #10213d;
+      --muted: #5f7298;
+      --shadow: 0 20px 40px rgba(37, 99, 235, 0.10);
+      --row-hover: rgba(37, 99, 235, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(96, 165, 250, 0.28), transparent 28%),
+        radial-gradient(circle at top right, rgba(244, 114, 182, 0.22), transparent 32%),
+        var(--bg-gradient);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero,
+    .panel,
+    .metric-card,
+    .health-card {
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--panel-border);
+      border-radius: 28px;
+      padding: 28px;
+      margin-bottom: 20px;
+      background:
+        linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(167, 139, 250, 0.12) 35%, rgba(244, 114, 182, 0.14) 100%),
+        var(--panel);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -60px auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.34), transparent 62%);
+      pointer-events: none;
+    }
+
+    .hero-top,
+    .toolbar,
+    .row,
+    .grid-two,
+    .health-grid,
+    .toolbar-group,
+    .toolbar-actions,
+    .table-tools,
+    .legend,
+    .hero-badges {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy { flex: 1 1 460px; }
+    .hero-actions { flex: 1 1 340px; display: flex; justify-content: flex-end; align-items: flex-start; }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.05;
+      margin: 0 0 10px;
+      letter-spacing: -0.03em;
+    }
+
+    h2, h3 { margin: 0; }
+
+    .subtitle,
+    .small,
+    .health-note,
+    label.control {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge,
+    .chip,
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge,
+    .mini-badge {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.light-theme .badge,
+    body.light-theme .mini-badge {
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.10);
+    }
+
+    .chip.ok { background: rgba(52, 211, 153, 0.18); color: #b9ffe3; }
+    .chip.warn { background: rgba(250, 204, 21, 0.18); color: #fff1a8; }
+    .chip.critical { background: rgba(248, 113, 113, 0.18); color: #ffd0d0; }
+
+    .panel {
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      padding: 18px;
+      background: var(--panel);
+    }
+
+    .toolbar {
+      align-items: end;
+      justify-content: space-between;
+      margin: 18px 0;
+    }
+
+    .toolbar-group,
+    .toolbar-actions {
+      align-items: end;
+    }
+
+    .toolbar-actions { margin-left: auto; }
+
+    label.control {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 120px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--panel-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      outline: none;
+    }
+
+    #searchInput { width: 220px; }
+
+    body.light-theme input {
+      background: rgba(16, 33, 61, 0.04);
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button.primary { background: linear-gradient(135deg, var(--primary), var(--purple)); }
+    button.secondary { background: linear-gradient(135deg, var(--pink), var(--orange)); }
+    button.ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--panel-border);
+    }
+
+    #status {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--panel-border);
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .metric-card {
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 250px;
+      min-width: 240px;
+      padding: 18px;
+      border-radius: 24px;
+      color: white;
+    }
+
+    .metric-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 55%);
+      pointer-events: none;
+    }
+
+    .metric-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .metric-card .label { font-size: 12px; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.08em; }
+    .metric-card .value { font-size: 34px; font-weight: 900; margin-top: 10px; }
+    .metric-card .hint { font-size: 12px; margin-top: 6px; opacity: 0.92; }
+    .metric-card .spark { width: 100%; height: 58px; margin-top: 14px; display: block; }
+    .metric-requests { background: linear-gradient(135deg, #2563eb, #22d3ee); }
+    .metric-errors { background: linear-gradient(135deg, #ef4444, #f97316); }
+    .metric-p95 { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+    .metric-apdex { background: linear-gradient(135deg, #10b981, #3b82f6); }
+
+    .chart-panel { margin-bottom: 18px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend i {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .legend .latency { background: var(--cyan); }
+    .legend .error { background: var(--pink); }
+    .legend .requests { background: var(--yellow); }
+
+    #timeseries {
+      width: 100%;
+      height: 280px;
+      display: block;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+    }
+
+    .grid-two > * {
+      flex: 1 1 440px;
+      min-width: 320px;
+    }
+
+    .table-card table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .table-card th,
+    .table-card td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+    }
+
+    body.light-theme .table-card th,
+    body.light-theme .table-card td {
+      border-bottom-color: rgba(15, 23, 42, 0.07);
+    }
+
+    .table-card th {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .table-card tbody tr:hover {
+      background: var(--row-hover);
+    }
+
+    .table-card tbody tr {
+      cursor: pointer;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .table-card tbody tr.selected-row {
+      box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.6);
+      background: linear-gradient(90deg, rgba(96, 165, 250, 0.18), transparent 65%);
+      transform: translateX(2px);
+    }
+
+    .path-pill {
+      display: inline-block;
+      max-width: 100%;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.12);
+      color: inherit;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .severity-soft { background: linear-gradient(90deg, rgba(52, 211, 153, 0.10), transparent 45%); }
+    .severity-warm { background: linear-gradient(90deg, rgba(250, 204, 21, 0.14), transparent 48%); }
+    .severity-hot { background: linear-gradient(90deg, rgba(248, 113, 113, 0.16), transparent 52%); }
+    .stat-badge {
+      display: inline-flex;
+      min-width: 68px;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-weight: 800;
+      font-size: 12px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .health-grid { margin-top: 18px; }
+
+    .probe-panel {
+      margin-top: 18px;
+    }
+
+    .probe-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    #probeUrl {
+      width: min(760px, 100%);
+      flex: 1 1 500px;
+    }
+
+    #probeResult {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--panel-border);
+      background: rgba(255,255,255,0.03);
+      word-break: break-word;
+    }
+
+    .drilldown-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .drill-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .drill-path {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .drill-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(100px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .drill-kpi {
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .drill-kpi .k {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .drill-kpi .v {
+      display: block;
+      margin-top: 6px;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    #drillChart {
+      width: 100%;
+      height: 210px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+      margin-top: 8px;
+    }
+
+    #drillList {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow: auto;
+    }
+
+    #drillList li {
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: rgba(255,255,255,0.03);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drill-empty {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .health-card {
+      flex: 1 1 250px;
+      min-width: 250px;
+      border-radius: 22px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.12), var(--panel));
+      border: 1px solid var(--panel-border);
+    }
+
+    .health-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .health-value { font-size: 26px; font-weight: 900; margin-top: 8px; }
+
+    @media (max-width: 900px) {
+      .toolbar-actions { margin-left: 0; }
+      #status { width: 100%; }
+    }
+
+    @media (max-width: 760px) {
+      .shell { padding: 16px; }
+      .hero { padding: 18px; border-radius: 20px; }
+      h1 { font-size: 28px; }
+      .metric-card .value { font-size: 28px; }
+      #searchInput { width: 100%; }
+      .drilldown-grid { grid-template-columns: 1fr; }
+      .drill-kpis { grid-template-columns: repeat(2, minmax(100px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1>PulseOps APM Command Center</h1>
+          <div class="subtitle">Colorful, demo-ready telemetry surface for request metrics, KPI aggregation, and troubleshooting insights.</div>
+          <div class="hero-badges">
+            <span class="badge">Live API-backed dashboard</span>
+            <span class="badge">ASP.NET Core observability</span>
+            <span id="heroHealth" class="chip ok">System healthy</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <div class="panel" style="min-width: 300px; width: 100%;">
+            <div class="small">Data source</div>
+            <div style="font-size: 18px; font-weight: 800; margin-top: 6px;">/api/observability/dashboard</div>
+            <div class="small" style="margin-top: 10px;">Auto-refresh every 15 seconds. Seed demo traffic to create spikes and failures instantly.</div>
+            <div class="hero-badges" style="margin-top: 14px;">
+              <span class="mini-badge" id="themeLabel">Dark mode</span>
+              <button id="themeBtn" class="ghost" type="button">Toggle Theme</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel toolbar">
+      <div class="toolbar-group">
+        <label class="control">Window (min)
+          <input id="windowMinutes" type="number" min="1" max="60" value="15" />
+        </label>
+        <label class="control">Bucket (sec)
+          <input id="bucketSeconds" type="number" min="5" max="300" value="30" />
+        </label>
+        <label class="control">Endpoint filter
+          <input id="searchInput" type="text" placeholder="Filter routes like /api/demo/work" />
+        </label>
+        <label class="control" style="min-width: 210px;">
+          Include internal telemetry
+          <span class="small" style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <input id="includeInternal" type="checkbox" style="width:auto;" />
+            Show /api/observability, dashboard and swagger paths
+          </span>
+        </label>
+      </div>
+      <div class="toolbar-actions">
+        <button id="refreshBtn" class="primary" type="button">Refresh Metrics</button>
+        <button id="seedBtn" class="secondary" type="button">Seed Demo Traffic</button>
+      </div>
+      <span id="status" class="small">Waiting for first load...</span>
+    </section>
+
+    <section class="row">
+      <div class="metric-card metric-requests">
+        <div class="metric-top"><div class="label">Total Requests</div><span class="stat-badge">Traffic</span></div>
+        <div id="req" class="value">-</div>
+        <div id="reqHint" class="hint">Traffic volume across the active window</div>
+        <svg id="sparkReq" class="spark" viewBox="0 0 220 58" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="metric-card metric-errors">
+        <div class="metric-top"><div class="label">Error Rate</div><span class="stat-badge">Reliability</span></div>
+        <div id="err" class="value">-</div>
+        <div id="errHint" class="hint">Failure concentration across requests</div>
+        <svg id="sparkErr" class="spark" viewBox="0 0 220 58" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="metric-card metric-p95">
+        <div class="metric-top"><div class="label">P95 Latency</div><span class="stat-badge">Tail</span></div>
+        <div id="p95" class="value">-</div>
+        <div id="p95Hint" class="hint">Tail latency risk for end users</div>
+        <svg id="sparkP95" class="spark" viewBox="0 0 220 58" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="metric-card metric-apdex">
+        <div class="metric-top"><div class="label">Apdex</div><span class="stat-badge">UX</span></div>
+        <div id="apdex" class="value">-</div>
+        <div id="apdexHint" class="hint">Experience score based on responsiveness</div>
+        <svg id="sparkApdex" class="spark" viewBox="0 0 220 58" preserveAspectRatio="none"></svg>
+      </div>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="section-head">
+        <div>
+          <h2>Latency, Errors, and Request Pulse</h2>
+          <div class="small">Timeseries buckets generated from live dashboard data.</div>
+        </div>
+        <div class="legend">
+          <span><i class="latency"></i> Avg Latency</span>
+          <span><i class="error"></i> Error Rate</span>
+          <span><i class="requests"></i> Request Volume</span>
+        </div>
+      </div>
+      <svg id="timeseries" viewBox="0 0 960 280" preserveAspectRatio="none"></svg>
+    </section>
+
+    <section class="grid-two">
+      <div class="panel table-card">
+        <div class="section-head">
+          <div>
+            <h3>Top Slow Endpoints</h3>
+            <div class="small">Use this table to explain where latency budgets are being consumed.</div>
+          </div>
+          <div class="small" id="slowMeta">Showing all routes</div>
+        </div>
+        <table id="slowTable">
+          <thead><tr><th>Path</th><th>P95</th><th>Avg</th><th>Count</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="panel table-card">
+        <div class="section-head">
+          <div>
+            <h3>Top Error Endpoints</h3>
+            <div class="small">Pinpoint unstable routes and incident blast radius quickly.</div>
+          </div>
+          <div class="small" id="errorMeta">Heatmap rows intensify with risk</div>
+        </div>
+        <table id="errorTable">
+          <thead><tr><th>Path</th><th>Error Rate</th><th>Errors</th><th>Count</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel probe-panel">
+      <div class="section-head">
+        <div>
+          <h3>External URL Probe</h3>
+          <div class="small">Probe an external URL and ingest result as telemetry (`/external/<host>/<path>`).</div>
+        </div>
+      </div>
+      <div class="probe-row">
+        <input id="probeUrl" type="url" placeholder="https://www.dgs.ca.gov/PD" value="https://www.dgs.ca.gov/PD" />
+        <button id="probeBtn" class="secondary" type="button">Probe URL</button>
+      </div>
+      <div id="probeResult">No probe run yet.</div>
+    </section>
+
+    <section class="panel" id="drilldownPanel">
+      <div class="drill-title">
+        <div>
+          <h3>Endpoint Drilldown</h3>
+          <div class="small">Click any endpoint row above to focus this panel.</div>
+        </div>
+        <button id="clearFocusBtn" type="button" class="ghost">Clear Focus</button>
+      </div>
+      <div id="drillPath" class="drill-path">No endpoint selected</div>
+      <div id="drillSummary" class="small">Select an endpoint in Top Slow or Top Error tables.</div>
+      <div class="drill-kpis">
+        <div class="drill-kpi"><span class="k">Requests</span><span id="drillReq" class="v">-</span></div>
+        <div class="drill-kpi"><span class="k">Error Rate</span><span id="drillErr" class="v">-</span></div>
+        <div class="drill-kpi"><span class="k">P95</span><span id="drillP95" class="v">-</span></div>
+        <div class="drill-kpi"><span class="k">Avg</span><span id="drillAvg" class="v">-</span></div>
+      </div>
+      <div class="drilldown-grid">
+        <div>
+          <div class="small">Recent trend for selected endpoint (requests and errors per bucket)</div>
+          <svg id="drillChart" viewBox="0 0 560 210" preserveAspectRatio="none"></svg>
+        </div>
+        <div>
+          <div class="small">Recent requests</div>
+          <ul id="drillList"></ul>
+          <div id="drillEmpty" class="drill-empty">No request samples yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="health-grid">
+      <div class="health-card">
+        <div class="health-title">Current RPS</div>
+        <div id="rpsValue" class="health-value">-</div>
+        <div class="health-note">Average request rate across selected window.</div>
+      </div>
+      <div class="health-card">
+        <div class="health-title">Hottest Endpoint</div>
+        <div id="hotEndpoint" class="health-value">-</div>
+        <div id="hotEndpointNote" class="health-note">Most problematic route by latency or errors.</div>
+      </div>
+      <div class="health-card">
+        <div class="health-title">AI Assistant Mode</div>
+        <div id="aiMode" class="health-value">Rule-based</div>
+        <div id="aiModeNote" class="health-note">Fallback mode keeps demo stable without provider keys.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const reqEl = document.getElementById('req');
+    const errEl = document.getElementById('err');
+    const p95El = document.getElementById('p95');
+    const apdexEl = document.getElementById('apdex');
+    const reqHintEl = document.getElementById('reqHint');
+    const errHintEl = document.getElementById('errHint');
+    const p95HintEl = document.getElementById('p95Hint');
+    const apdexHintEl = document.getElementById('apdexHint');
+    const statusEl = document.getElementById('status');
+    const heroHealthEl = document.getElementById('heroHealth');
+    const rpsValueEl = document.getElementById('rpsValue');
+    const hotEndpointEl = document.getElementById('hotEndpoint');
+    const hotEndpointNoteEl = document.getElementById('hotEndpointNote');
+    const aiModeEl = document.getElementById('aiMode');
+    const aiModeNoteEl = document.getElementById('aiModeNote');
+    const themeBtn = document.getElementById('themeBtn');
+    const themeLabel = document.getElementById('themeLabel');
+    const windowInput = document.getElementById('windowMinutes');
+    const bucketInput = document.getElementById('bucketSeconds');
+    const searchInput = document.getElementById('searchInput');
+    const includeInternalInput = document.getElementById('includeInternal');
+    const slowMeta = document.getElementById('slowMeta');
+    const errorMeta = document.getElementById('errorMeta');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const seedBtn = document.getElementById('seedBtn');
+    const probeUrlInput = document.getElementById('probeUrl');
+    const probeBtn = document.getElementById('probeBtn');
+    const probeResultEl = document.getElementById('probeResult');
+    const clearFocusBtn = document.getElementById('clearFocusBtn');
+    const drillPathEl = document.getElementById('drillPath');
+    const drillSummaryEl = document.getElementById('drillSummary');
+    const drillReqEl = document.getElementById('drillReq');
+    const drillErrEl = document.getElementById('drillErr');
+    const drillP95El = document.getElementById('drillP95');
+    const drillAvgEl = document.getElementById('drillAvg');
+    const drillListEl = document.getElementById('drillList');
+    const drillEmptyEl = document.getElementById('drillEmpty');
+
+    let currentDashboard = null;
+    let recentRequests = [];
+    let selectedEndpoint = '';
+
+    function fmt(n, digits = 2) { return Number(n ?? 0).toFixed(digits); }
+    function pct(n) { return `${fmt((n ?? 0) * 100, 2)}%`; }
+    function shortPath(value) { return value && value.length > 28 ? `${value.slice(0, 28)}...` : (value || '-'); }
+
+    function scoreHealth(kpis) {
+      if ((kpis.errorRate || 0) >= 0.12 || (kpis.p95LatencyMs || 0) >= 1400) return { text: 'Incident pressure', css: 'critical' };
+      if ((kpis.errorRate || 0) >= 0.05 || (kpis.p95LatencyMs || 0) >= 900 || (kpis.apdex || 1) < 0.85) return { text: 'Performance degraded', css: 'warn' };
+      return { text: 'System healthy', css: 'ok' };
+    }
+
+    function severityClass(score) {
+      if (score >= 0.7) return 'severity-hot';
+      if (score >= 0.35) return 'severity-warm';
+      return 'severity-soft';
+    }
+
+    function percentile(values, p) {
+      if (!values || values.length === 0) return 0;
+      const sorted = [...values].sort((a, b) => a - b);
+      const rank = (p / 100) * (sorted.length - 1);
+      const lo = Math.floor(rank);
+      const hi = Math.ceil(rank);
+      if (lo === hi) return sorted[lo];
+      return sorted[lo] + (sorted[hi] - sorted[lo]) * (rank - lo);
+    }
+
+    function setTheme(theme) {
+      const isLight = theme === 'light';
+      document.body.classList.toggle('light-theme', isLight);
+      localStorage.setItem('pulseops-theme', theme);
+      themeLabel.textContent = isLight ? 'Light mode' : 'Dark mode';
+    }
+
+    function initTheme() {
+      const stored = localStorage.getItem('pulseops-theme') || 'dark';
+      setTheme(stored);
+    }
+
+    function drawSparkline(id, values, color, fillOpacity = 0.16) {
+      const svg = document.getElementById(id);
+      if (!svg) return;
+      svg.innerHTML = '';
+
+      const w = 220;
+      const h = 58;
+      const pad = 4;
+      const points = (values && values.length ? values : [0, 0, 0, 0]).slice(-24);
+      const max = Math.max(...points, 1);
+      const xs = points.map((_, i) => pad + (i * (w - 2 * pad)) / Math.max(points.length - 1, 1));
+      const coords = xs.map((x, i) => {
+        const y = h - pad - ((points[i] / max) * (h - 2 * pad));
+        return { x, y };
+      });
+
+      const area = `${coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ')} L ${coords[coords.length - 1].x},${h - pad} L ${coords[0].x},${h - pad} Z`;
+      const line = coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+
+      const areaPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      areaPath.setAttribute('d', area);
+      areaPath.setAttribute('fill', color);
+      areaPath.setAttribute('opacity', fillOpacity);
+      svg.appendChild(areaPath);
+
+      const linePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      linePath.setAttribute('d', line);
+      linePath.setAttribute('fill', 'none');
+      linePath.setAttribute('stroke', color);
+      linePath.setAttribute('stroke-width', '2.6');
+      linePath.setAttribute('stroke-linecap', 'round');
+      linePath.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(linePath);
+    }
+
+    function drawTimeseries(points) {
+      const svg = document.getElementById('timeseries');
+      svg.innerHTML = '';
+      if (!points || points.length === 0) return;
+
+      const w = 960;
+      const h = 280;
+      const pad = 26;
+      const xs = points.map((_, i) => pad + (i * (w - 2 * pad)) / Math.max(points.length - 1, 1));
+      const latencies = points.map(p => p.avgLatencyMs || 0);
+      const errors = points.map(p => (p.errorRate || 0) * 100);
+      const requests = points.map(p => p.requests || 0);
+      const maxLatency = Math.max(...latencies, 1);
+      const maxError = Math.max(...errors, 1);
+      const maxRequests = Math.max(...requests, 1);
+
+      for (let i = 0; i < 4; i++) {
+        const y = pad + ((h - 2 * pad) / 3) * i;
+        const grid = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        grid.setAttribute('x1', pad);
+        grid.setAttribute('y1', y);
+        grid.setAttribute('x2', w - pad);
+        grid.setAttribute('y2', y);
+        grid.setAttribute('stroke', 'rgba(255,255,255,0.08)');
+        grid.setAttribute('stroke-width', '1');
+        svg.appendChild(grid);
+      }
+
+      const barsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      xs.forEach((x, i) => {
+        const barHeight = (requests[i] / maxRequests) * (h - 2 * pad);
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', x - 6);
+        rect.setAttribute('y', h - pad - barHeight);
+        rect.setAttribute('width', 12);
+        rect.setAttribute('height', Math.max(barHeight, 2));
+        rect.setAttribute('rx', 6);
+        rect.setAttribute('fill', 'rgba(250, 204, 21, 0.24)');
+        barsGroup.appendChild(rect);
+      });
+      svg.appendChild(barsGroup);
+
+      const latencyPath = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${x},${h - pad - ((latencies[i] / maxLatency) * (h - 2 * pad))}`).join(' ');
+      const errorPath = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${x},${h - pad - ((errors[i] / maxError) * (h - 2 * pad))}`).join(' ');
+
+      const base = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      base.setAttribute('x1', pad);
+      base.setAttribute('y1', h - pad);
+      base.setAttribute('x2', w - pad);
+      base.setAttribute('y2', h - pad);
+      base.setAttribute('stroke', 'rgba(255,255,255,0.2)');
+      svg.appendChild(base);
+
+      const lp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      lp.setAttribute('d', latencyPath);
+      lp.setAttribute('fill', 'none');
+      lp.setAttribute('stroke', '#22d3ee');
+      lp.setAttribute('stroke-width', '3');
+      lp.setAttribute('stroke-linecap', 'round');
+      lp.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(lp);
+
+      const ep = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      ep.setAttribute('d', errorPath);
+      ep.setAttribute('fill', 'none');
+      ep.setAttribute('stroke', '#f472b6');
+      ep.setAttribute('stroke-width', '3');
+      ep.setAttribute('stroke-linecap', 'round');
+      ep.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(ep);
+    }
+
+    function drawDrillChart(samples, bucketSeconds = 30) {
+      const svg = document.getElementById('drillChart');
+      svg.innerHTML = '';
+
+      const width = 560;
+      const height = 210;
+      const pad = 18;
+
+      if (!samples || samples.length === 0) return;
+
+      const now = Date.now();
+      const windowMinutes = Math.max(1, Math.min(60, Number(windowInput.value || 15)));
+      const from = now - (windowMinutes * 60 * 1000);
+      const bucketMs = bucketSeconds * 1000;
+      const bucketCount = Math.max(1, Math.ceil((windowMinutes * 60) / bucketSeconds));
+      const buckets = Array.from({ length: bucketCount }, () => ({ count: 0, errors: 0 }));
+
+      samples.forEach(item => {
+        const ts = new Date(item.timestampUtc).getTime();
+        if (Number.isNaN(ts) || ts < from || ts > now) return;
+        const idx = Math.min(bucketCount - 1, Math.max(0, Math.floor((ts - from) / bucketMs)));
+        buckets[idx].count += 1;
+        if ((item.statusCode || 0) >= 500) buckets[idx].errors += 1;
+      });
+
+      const xs = buckets.map((_, i) => pad + (i * (width - 2 * pad)) / Math.max(bucketCount - 1, 1));
+      const counts = buckets.map(x => x.count);
+      const errs = buckets.map(x => x.errors);
+      const maxCount = Math.max(...counts, 1);
+      const maxErr = Math.max(...errs, 1);
+
+      const grid = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      grid.setAttribute('x1', pad);
+      grid.setAttribute('y1', height - pad);
+      grid.setAttribute('x2', width - pad);
+      grid.setAttribute('y2', height - pad);
+      grid.setAttribute('stroke', 'rgba(255,255,255,0.2)');
+      svg.appendChild(grid);
+
+      const countPath = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${x},${height - pad - ((counts[i] / maxCount) * (height - 2 * pad))}`).join(' ');
+      const errPath = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${x},${height - pad - ((errs[i] / maxErr) * (height - 2 * pad))}`).join(' ');
+
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      c.setAttribute('d', countPath);
+      c.setAttribute('fill', 'none');
+      c.setAttribute('stroke', '#22d3ee');
+      c.setAttribute('stroke-width', '3');
+      c.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(c);
+
+      const e = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      e.setAttribute('d', errPath);
+      e.setAttribute('fill', 'none');
+      e.setAttribute('stroke', '#fb7185');
+      e.setAttribute('stroke-width', '3');
+      e.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(e);
+    }
+
+    function renderDrilldown() {
+      if (!selectedEndpoint) {
+        drillPathEl.textContent = 'No endpoint selected';
+        drillSummaryEl.textContent = 'Click any endpoint in the Top Slow or Top Error tables to focus details.';
+        drillReqEl.textContent = '-';
+        drillErrEl.textContent = '-';
+        drillP95El.textContent = '-';
+        drillAvgEl.textContent = '-';
+        drillListEl.innerHTML = '';
+        drillEmptyEl.style.display = 'block';
+        drawDrillChart([]);
+        return;
+      }
+
+      const filtered = recentRequests.filter(x => x.path === selectedEndpoint);
+      const durations = filtered.map(x => x.durationMs || 0);
+      const errors = filtered.filter(x => (x.statusCode || 0) >= 500).length;
+      const errorRate = filtered.length ? errors / filtered.length : 0;
+
+      drillPathEl.textContent = selectedEndpoint;
+      drillSummaryEl.textContent = `Focused using ${filtered.length} recent samples. Click another row to switch endpoint.`;
+      drillReqEl.textContent = filtered.length;
+      drillErrEl.textContent = pct(errorRate);
+      drillP95El.textContent = fmt(percentile(durations, 95), 1);
+      drillAvgEl.textContent = fmt(filtered.length ? durations.reduce((a, b) => a + b, 0) / filtered.length : 0, 1);
+
+      const recent = [...filtered]
+        .sort((a, b) => new Date(b.timestampUtc) - new Date(a.timestampUtc))
+        .slice(0, 10);
+
+      drillListEl.innerHTML = '';
+      recent.forEach(item => {
+        const li = document.createElement('li');
+        const left = document.createElement('span');
+        left.textContent = `${item.method} · ${item.statusCode} · ${fmt(item.durationMs, 1)} ms`;
+        const right = document.createElement('span');
+        right.textContent = new Date(item.timestampUtc).toLocaleTimeString();
+        li.appendChild(left);
+        li.appendChild(right);
+        drillListEl.appendChild(li);
+      });
+
+      drillEmptyEl.style.display = recent.length ? 'none' : 'block';
+      const bucketSeconds = Math.max(5, Math.min(300, Number(bucketInput.value || 30)));
+      drawDrillChart(filtered, bucketSeconds);
+    }
+
+    function renderTable(id, rows, type) {
+      const filter = (searchInput.value || '').trim().toLowerCase();
+      const filtered = (rows || []).filter(row => !filter || row.path.toLowerCase().includes(filter));
+      const body = document.querySelector(`#${id} tbody`);
+      body.innerHTML = '';
+
+      filtered.forEach(row => {
+        const tr = document.createElement('tr');
+        const riskScore = type === 'error'
+          ? Math.min(1, (row.errorRate || 0) * 2 + (row.errorCount || 0) / 20)
+          : Math.min(1, (row.p95LatencyMs || 0) / 1500);
+        tr.className = severityClass(riskScore);
+        if (row.path === selectedEndpoint) {
+          tr.className = `${tr.className} selected-row`;
+        }
+
+        const values = type === 'error'
+          ? [row.path, pct(row.errorRate), row.errorCount, row.totalRequests]
+          : [row.path, fmt(row.p95LatencyMs, 1), fmt(row.avgLatencyMs, 1), row.totalRequests];
+
+        values.forEach((value, index) => {
+          const td = document.createElement('td');
+          if (index === 0) {
+            const span = document.createElement('span');
+            span.className = 'path-pill';
+            span.textContent = value;
+            td.appendChild(span);
+          } else if (index === 1) {
+            const span = document.createElement('span');
+            span.className = 'stat-badge';
+            span.textContent = value;
+            td.appendChild(span);
+          } else {
+            td.textContent = value;
+          }
+          tr.appendChild(td);
+        });
+
+        tr.addEventListener('click', () => {
+          selectedEndpoint = row.path;
+          searchInput.value = row.path;
+          if (currentDashboard) {
+            refreshDerivedViews(currentDashboard);
+          }
+        });
+
+        body.appendChild(tr);
+      });
+
+      if (id === 'slowTable') slowMeta.textContent = `${filtered.length} route(s) shown`;
+      if (id === 'errorTable') errorMeta.textContent = `${filtered.length} route(s) shown · heatmap active`;
+    }
+
+    async function loadAiHealth() {
+      try {
+        const response = await fetch('/api/observability/ai-health');
+        if (!response.ok) throw new Error('unavailable');
+        const data = await response.json();
+        aiModeEl.textContent = data.enabled && data.configured ? data.resolvedProvider : 'Rule-based';
+        aiModeNoteEl.textContent = data.enabled && data.configured
+          ? `Provider mode: ${data.resolvedProvider}`
+          : 'Fallback mode active because AI provider is not configured.';
+      } catch {
+        aiModeEl.textContent = 'Unavailable';
+        aiModeNoteEl.textContent = 'Unable to reach assistant health endpoint.';
+      }
+    }
+
+    function refreshDerivedViews(data) {
+      const kpis = data.kpis;
+      reqEl.textContent = kpis.totalRequests;
+      errEl.textContent = pct(kpis.errorRate);
+      p95El.textContent = fmt(kpis.p95LatencyMs, 1);
+      apdexEl.textContent = fmt(kpis.apdex, 3);
+
+      reqHintEl.textContent = `${fmt(kpis.requestsPerSecond, 2)} req/s across the selected window`;
+      errHintEl.textContent = kpis.errorRate >= 0.1 ? 'Error rate is elevated and needs mitigation' : 'Error budget is currently manageable';
+      p95HintEl.textContent = kpis.p95LatencyMs >= 1000 ? 'Tail latency is noticeably high' : 'Latency remains within demo-friendly bounds';
+      apdexHintEl.textContent = kpis.apdex < 0.85 ? 'User satisfaction is degraded' : 'User satisfaction looks stable';
+
+      const health = scoreHealth(kpis);
+      heroHealthEl.textContent = health.text;
+      heroHealthEl.className = `chip ${health.css}`;
+      rpsValueEl.textContent = fmt(kpis.requestsPerSecond, 2);
+
+      const hot = data.topErrorEndpoints?.[0]?.errorCount > 0 ? data.topErrorEndpoints[0] : data.topSlowEndpoints?.[0];
+      hotEndpointEl.textContent = shortPath(hot?.path || '-');
+      hotEndpointNoteEl.textContent = hot
+        ? `Avg ${fmt(hot.avgLatencyMs, 1)} ms · P95 ${fmt(hot.p95LatencyMs, 1)} ms · Error ${pct(hot.errorRate)}`
+        : 'No endpoint anomalies detected yet.';
+
+      drawTimeseries(data.timeseries);
+      drawSparkline('sparkReq', data.timeseries.map(x => x.requests || 0), '#fde047', 0.18);
+      drawSparkline('sparkErr', data.timeseries.map(x => (x.errorRate || 0) * 100), '#fecdd3', 0.22);
+      drawSparkline('sparkP95', data.timeseries.map(x => x.p95LatencyMs || 0), '#ddd6fe', 0.20);
+      drawSparkline('sparkApdex', data.timeseries.map(x => (x.requests > 0 ? 1 - (x.errorRate || 0) : 0)), '#bbf7d0', 0.20);
+
+      renderTable('slowTable', data.topSlowEndpoints, 'slow');
+      renderTable('errorTable', data.topErrorEndpoints, 'error');
+      renderDrilldown();
+    }
+
+    async function loadDashboard() {
+      const windowMinutes = Math.max(1, Math.min(60, Number(windowInput.value || 15)));
+      const bucketSeconds = Math.max(5, Math.min(300, Number(bucketInput.value || 30)));
+      const includeInternal = includeInternalInput.checked;
+      statusEl.textContent = 'Loading...';
+
+      const [dashboardResponse, recentResponse] = await Promise.all([
+        fetch(`/api/observability/dashboard?windowMinutes=${windowMinutes}&bucketSeconds=${bucketSeconds}&includeInternal=${includeInternal}`),
+        fetch(`/api/observability/requests/recent?count=500&includeInternal=${includeInternal}`)
+      ]);
+
+      if (!dashboardResponse.ok) {
+        statusEl.textContent = `Load failed (${dashboardResponse.status})`;
+        return;
+      }
+
+      currentDashboard = await dashboardResponse.json();
+      recentRequests = recentResponse.ok ? await recentResponse.json() : [];
+
+      if (selectedEndpoint && !recentRequests.some(x => x.path === selectedEndpoint)) {
+        selectedEndpoint = '';
+      }
+
+      refreshDerivedViews(currentDashboard);
+      statusEl.textContent = `Updated ${new Date().toLocaleTimeString()}${includeInternal ? ' · including internal telemetry' : ''}`;
+    }
+
+    async function seedTraffic() {
+      statusEl.textContent = 'Seeding...';
+      const response = await fetch('/api/demo/seed', { method: 'POST' });
+      if (!response.ok) {
+        statusEl.textContent = `Seed failed (${response.status})`;
+        return;
+      }
+      await loadDashboard();
+    }
+
+    async function runExternalProbe() {
+      const url = (probeUrlInput.value || '').trim();
+      if (!url) {
+        probeResultEl.textContent = 'Enter a valid URL first.';
+        return;
+      }
+
+      probeResultEl.textContent = `Probing ${url} ...`;
+      try {
+        const response = await fetch(`/api/observability/external/probe?url=${encodeURIComponent(url)}`, { method: 'POST' });
+        const payload = await response.json();
+        if (!response.ok) {
+          probeResultEl.textContent = `Probe failed (${response.status}): ${payload.error || 'Unknown error'}`;
+          return;
+        }
+
+        probeResultEl.textContent = `Status ${payload.statusCode} · ${fmt(payload.durationMs, 1)} ms · Captured as ${payload.capturedPath}${payload.error ? ` · ${payload.error}` : ''}`;
+        await loadDashboard();
+      } catch (error) {
+        probeResultEl.textContent = `Probe error: ${error?.message || 'Unknown error'}`;
+      }
+    }
+
+    refreshBtn.addEventListener('click', loadDashboard);
+    seedBtn.addEventListener('click', seedTraffic);
+    probeBtn.addEventListener('click', runExternalProbe);
+    searchInput.addEventListener('input', () => {
+      if (currentDashboard) refreshDerivedViews(currentDashboard);
+    });
+    includeInternalInput.addEventListener('change', loadDashboard);
+    clearFocusBtn.addEventListener('click', () => {
+      selectedEndpoint = '';
+      searchInput.value = '';
+      if (currentDashboard) refreshDerivedViews(currentDashboard);
+    });
+    themeBtn.addEventListener('click', () => {
+      const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+      setTheme(next);
+    });
+
+    initTheme();
+    loadDashboard();
+    loadAiHealth();
+    setInterval(loadDashboard, 15000);
+    setInterval(loadAiHealth, 30000);
+  </script>
+</body>
+</html>
